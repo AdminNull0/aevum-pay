@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AevumPay favicon">
+  <title>AevumPay</title>
+  <style>
+    .bg { fill: #F4F5F7; }
+    .ring { stroke: #D97736; fill: #FFFFFF; }
+    .glyph { fill: #0C0E10; }
+    .check { stroke: #169C6B; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0C0E10; }
+      .ring { stroke: #D97736; fill: #13161B; }
+      .glyph { fill: #F2F4F7; }
+      .check { stroke: #22C58B; }
+    }
+  </style>
+  <rect class="bg" x="3" y="3" width="58" height="58" rx="12" />
+  <path class="ring" d="M32 13L49 23V35C49 44.5 41.6 50.8 32 53C22.4 50.8 15 44.5 15 35V23L32 13Z" stroke-width="2.2" />
+  <path class="glyph" d="M24 38L32 21L40 38H35.5L32 30.2L28.5 38H24Z" />
+  <path class="check" d="M27.5 41.5L31.2 45L38.5 36.8" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

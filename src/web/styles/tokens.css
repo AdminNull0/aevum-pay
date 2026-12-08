@@ -1,0 +1,65 @@
+/* W3C DTCG 2025.10 3-Tier Design Tokens (Primitives -> Semantic Aliases -> Component) */
+/* Palette: Deep Obsidian + Copper + Emerald authored in OKLCH */
+
+:root {
+  /* Tier 1: Primitives (not referenced directly by components) */
+  --p-obsidian-950: oklch(0.158 0.006 245);
+  --p-obsidian-900: oklch(0.195 0.008 245);
+  --p-obsidian-850: oklch(0.228 0.009 245);
+  --p-obsidian-800: oklch(0.262 0.011 245);
+  --p-obsidian-700: oklch(0.325 0.013 245);
+  --p-obsidian-600: oklch(0.415 0.015 245);
+
+  --p-ash-400: oklch(0.685 0.013 245);
+  --p-ash-200: oklch(0.855 0.009 245);
+  --p-chalk-50: oklch(0.958 0.005 245);
+
+  --p-copper-500: oklch(0.675 0.145 48);
+  --p-copper-600: oklch(0.615 0.145 48);
+  --p-copper-soft: oklch(0.675 0.145 48 / 0.15);
+
+  --p-emerald-400: oklch(0.735 0.158 158);
+  --p-emerald-soft: oklch(0.735 0.158 158 / 0.14);
+
+  --p-amber-400: oklch(0.785 0.142 78);
+  --p-amber-soft: oklch(0.785 0.142 78 / 0.14);
+
+  --p-crimson-400: oklch(0.665 0.185 24);
+  --p-crimson-soft: oklch(0.665 0.185 24 / 0.15);
+
+  /* Tier 2: Semantic Aliases */
+  --surface-rail: var(--p-obsidian-950);
+  --surface-canvas: var(--p-obsidian-950);
+  --surface-card: var(--p-obsidian-900);
+  --surface-subcard: var(--p-obsidian-850);
+  --surface-elevated: var(--p-obsidian-800);
+  --surface-code: var(--p-obsidian-950);
+
+  --text-primary: var(--p-chalk-50);
+  --text-secondary: var(--p-ash-200);
+  --text-muted: var(--p-ash-400);
+
+  --border-subtle: var(--p-obsidian-700);
+  --border-strong: var(--p-obsidian-600);
+
+  --accent-primary: var(--p-copper-500);
+  --accent-primary-hover: var(--p-copper-600);
+  --accent-primary-soft: var(--p-copper-soft);
+  --accent-ink: var(--p-obsidian-950);
+
+  --status-verified-fg: var(--p-emerald-400);
+  --status-verified-bg: var(--p-emerald-soft);
+  --status-warn-fg: var(--p-amber-400);
+  --status-warn-bg: var(--p-amber-soft);
+  --status-danger-fg: var(--p-crimson-400);
+  --status-danger-bg: var(--p-crimson-soft);
+
+  /* Tier 3: Component Tokens */
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-card: 10px;
+  --radius-sub: 6px;
+  --radius-pill: 4px;
+  --focus-ring: 2px solid var(--accent-primary);
+  --header-offset: 72px;
+}

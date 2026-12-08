@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AevumPay emblem">
+  <title>AevumPay</title>
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="#0C0E10" />
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#282E38" stroke-width="1.75" />
+  <path d="M32 13L49 23V35C49 44.5 41.6 50.8 32 53C22.4 50.8 15 44.5 15 35V23L32 13Z" fill="#13161B" stroke="#D97736" stroke-width="2" />
+  <path d="M24 38L32 21L40 38H35.5L32 30.2L28.5 38H24Z" fill="#F2F4F7" />
+  <path d="M27.5 41.5L31.2 45L38.5 36.8" fill="none" stroke="#22C58B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
