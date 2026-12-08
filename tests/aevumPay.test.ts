@@ -185,3 +185,24 @@ describe('Live QDay Aevum Testnet RPC (https://rpc-test.qday.info)', () => {
     15_000,
   );
 });
+
+import compiledEscrow from '../contracts/AevumInvoiceEscrow.compiled.json';
+
+describe('Solidity Contract Compilation Artifact', () => {
+  it('verifies AevumInvoiceEscrow.compiled.json has valid bytecode and escrow ABI', () => {
+    const artifact = compiledEscrow as {
+      contractName: string;
+      bytecode: string;
+      bytecodeBytes: number;
+      abi: Array<{ name?: string; type: string }>;
+    };
+    expect(artifact.contractName).toBe('AevumInvoiceEscrow');
+    expect(artifact.bytecode.startsWith('0x')).toBe(true);
+    expect(artifact.bytecodeBytes).toBeGreaterThan(1500);
+    const fnNames = new Set(artifact.abi.map((item) => item.name).filter(Boolean));
+    expect(fnNames.has('createInvoice')).toBe(true);
+    expect(fnNames.has('fundInvoice')).toBe(true);
+    expect(fnNames.has('releaseEscrow')).toBe(true);
+    expect(fnNames.has('refundExpired')).toBe(true);
+  });
+});

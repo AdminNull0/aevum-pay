@@ -254,27 +254,27 @@ export function OverviewView({
 
         <svg
           className="chart-svg"
-          viewBox="0 0 760 230"
+          viewBox="0 0 760 186"
           role="img"
           aria-label="Fee comparison chart between AevumPay tUSD8 Escrow, SWIFT Wire, and Commercial Card across invoice sizes"
         >
           <title>AevumPay tUSD8 Escrow vs Legacy B2B Settlement Fees</title>
-          <line x1="56" y1="22" x2="56" y2="182" stroke="var(--border-subtle)" strokeWidth="1" />
-          <line x1="56" y1="182" x2="736" y2="182" stroke="var(--border-subtle)" strokeWidth="1" />
+          <line x1="56" y1="22" x2="56" y2="152" stroke="var(--border-subtle)" strokeWidth="1" />
+          <line x1="56" y1="152" x2="736" y2="152" stroke="var(--border-subtle)" strokeWidth="1" />
           <line
             x1="56"
-            y1="102"
+            y1="87"
             x2="736"
-            y2="102"
+            y2="87"
             stroke="var(--border-subtle)"
             strokeDasharray="4 4"
             strokeWidth="1"
           />
 
-          <text x="12" y="186" fill="var(--text-muted)" fontSize="11">
+          <text x="12" y="156" fill="var(--text-muted)" fontSize="11">
             $0
           </text>
-          <text x="8" y="106" fill="var(--text-muted)" fontSize="11">
+          <text x="8" y="91" fill="var(--text-muted)" fontSize="11">
             $1.4k
           </text>
           <text x="8" y="28" fill="var(--text-muted)" fontSize="11">
@@ -283,7 +283,7 @@ export function OverviewView({
 
           {comparison.map((point, index) => {
             const groupX = 95 + index * 162;
-            const maxBarHeight = 148;
+            const maxBarHeight = 114;
             const aevumH = Math.max(4, (point.aevumFeeUsd / maxSwiftFee) * maxBarHeight);
             const swiftH = Math.max(6, (point.swiftFeeUsd / maxSwiftFee) * maxBarHeight);
             const cardH = Math.max(6, (point.cardFeeUsd / maxSwiftFee) * maxBarHeight);
@@ -292,7 +292,7 @@ export function OverviewView({
               <g key={point.tierLabel}>
                 <rect
                   x={groupX}
-                  y={182 - aevumH}
+                  y={152 - aevumH}
                   width="26"
                   height={aevumH}
                   rx="3"
@@ -300,7 +300,7 @@ export function OverviewView({
                 />
                 <rect
                   x={groupX + 34}
-                  y={182 - swiftH}
+                  y={152 - swiftH}
                   width="26"
                   height={swiftH}
                   rx="3"
@@ -308,7 +308,7 @@ export function OverviewView({
                 />
                 <rect
                   x={groupX + 68}
-                  y={182 - cardH}
+                  y={152 - cardH}
                   width="26"
                   height={cardH}
                   rx="3"
@@ -316,7 +316,7 @@ export function OverviewView({
                 />
                 <text
                   x={groupX + 47}
-                  y="202"
+                  y="172"
                   textAnchor="middle"
                   fill="var(--text-secondary)"
                   fontSize="12"
@@ -325,7 +325,7 @@ export function OverviewView({
                 </text>
                 <text
                   x={groupX + 13}
-                  y={175 - aevumH}
+                  y={145 - aevumH}
                   textAnchor="middle"
                   fill="var(--status-verified-fg)"
                   fontSize="10"

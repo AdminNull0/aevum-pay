@@ -67,6 +67,9 @@ body {
   flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100dvh;
 }
 
 .brand-lockup {
@@ -219,11 +222,11 @@ body {
 }
 
 .workspace-content {
-  padding-block: 22px;
+  padding-block: 16px;
   padding-inline: 22px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
   max-inline-size: 1360px;
   inline-size: 100%;
 }
@@ -384,10 +387,10 @@ body {
   background-color: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  padding: 18px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 11px;
   min-inline-size: 0;
 }
 
@@ -573,6 +576,7 @@ body {
 .chart-svg {
   inline-size: 100%;
   block-size: auto;
+  max-block-size: 185px;
   display: block;
 }
 
@@ -704,6 +708,8 @@ body {
   }
 
   .sidebar {
+    position: static;
+    block-size: auto;
     border-inline-end: none;
     border-block-end: 1px solid var(--border-subtle);
     padding-block: 12px;
