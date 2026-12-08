@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ExternalLink, ShieldCheck, Sparkles } from 'lucide-react';
 import {
   AEVUM_CHAIN_ID,
@@ -27,11 +28,22 @@ export function OverviewView({
   onRunAiScreen,
   onNavigate,
 }: OverviewViewProps) {
+  const [railView, setRailView] = useState<'chart' | 'ledger'>('chart');
   const comparison = health?.railComparison ?? [];
   const maxSwiftFee = comparison.reduce((acc, p) => Math.max(acc, p.swiftFeeUsd), 2700);
 
   return (
     <>
+      <div className="editorial-lead">
+        <p className="editorial-thesis">
+          Institutional Confirmation-of-Payee settlement ledger.{' '}
+          <span className="editorial-thesis-muted">
+            Cryptographic payee binding paired with 15 bps tUSD8 escrow on QDay Aevum.
+          </span>
+        </p>
+        <span className="editorial-tag">[LEDGER v1.0 · CHAIN 44005]</span>
+      </div>
+
       {healthError ? (
         <div className="alert-box" role="alert">
           QDay Aevum RPC telemetry error: {healthError}
@@ -79,7 +91,7 @@ export function OverviewView({
         </div>
       </section>
 
-      <div className="grid-two">
+      <div className="overview-split">
         <section className="card" aria-labelledby="ai-brief-heading">
           <div className="card-header">
             <div>
@@ -212,7 +224,7 @@ export function OverviewView({
 
         <div className="grid-three">
           <div className="pipeline-step">
-            <span className="pipeline-num">1 · Bind Payee CoP</span>
+            <span className="pipeline-num">01 · Bind Payee CoP</span>
             <span className="pipeline-title">Verify Legal Entity Digest</span>
             <p className="pipeline-desc">
               Normalize legal entity name and checksum address into a deterministic SHA-256 audit
@@ -220,7 +232,7 @@ export function OverviewView({
             </p>
           </div>
           <div className="pipeline-step">
-            <span className="pipeline-num">2 · Lock tUSD8 Escrow</span>
+            <span className="pipeline-num">02 · Lock tUSD8 Escrow</span>
             <span className="pipeline-title">Guard Deposit with CoP Hash</span>
             <p className="pipeline-desc">
               fundInvoice reverts with PayeeVerificationMismatch unless the deposit matches the
@@ -228,7 +240,7 @@ export function OverviewView({
             </p>
           </div>
           <div className="pipeline-step">
-            <span className="pipeline-num">3 · Settle or Refund</span>
+            <span className="pipeline-num">03 · Settle or Refund</span>
             <span className="pipeline-title">Release Net Payout or Reclaim</span>
             <p className="pipeline-desc">
               Payer releases 99.85% net tUSD8 to the verified payee on delivery attestation, or
@@ -249,106 +261,155 @@ export function OverviewView({
               2.9%+$0.30 Card)
             </p>
           </div>
-          <span className="badge badge-verified">Up to $2,485 saved per $100k</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="seg-group" role="group" aria-label="Settlement comparison view">
+              <button
+                type="button"
+                className="seg-btn"
+                aria-pressed={railView === 'chart'}
+                onClick={() => setRailView('chart')}
+              >
+                Fee Chart
+              </button>
+              <button
+                type="button"
+                className="seg-btn"
+                aria-pressed={railView === 'ledger'}
+                onClick={() => setRailView('ledger')}
+              >
+                Savings Ledger
+              </button>
+            </div>
+            <span className="badge badge-verified">Up to $2,485 saved per $100k</span>
+          </div>
         </div>
 
-        <svg
-          className="chart-svg"
-          viewBox="0 0 760 186"
-          role="img"
-          aria-label="Fee comparison chart between AevumPay tUSD8 Escrow, SWIFT Wire, and Commercial Card across invoice sizes"
-        >
-          <title>AevumPay tUSD8 Escrow vs Legacy B2B Settlement Fees</title>
-          <line x1="56" y1="22" x2="56" y2="152" stroke="var(--border-subtle)" strokeWidth="1" />
-          <line x1="56" y1="152" x2="736" y2="152" stroke="var(--border-subtle)" strokeWidth="1" />
-          <line
-            x1="56"
-            y1="87"
-            x2="736"
-            y2="87"
-            stroke="var(--border-subtle)"
-            strokeDasharray="4 4"
-            strokeWidth="1"
-          />
+        {railView === 'chart' ? (
+          <svg
+            className="chart-svg"
+            viewBox="0 0 760 186"
+            role="img"
+            aria-label="Fee comparison chart between AevumPay tUSD8 Escrow, SWIFT Wire, and Commercial Card across invoice sizes"
+          >
+            <title>AevumPay tUSD8 Escrow vs Legacy B2B Settlement Fees</title>
+            <line x1="56" y1="22" x2="56" y2="152" stroke="var(--border-subtle)" strokeWidth="1" />
+            <line x1="56" y1="152" x2="736" y2="152" stroke="var(--border-subtle)" strokeWidth="1" />
+            <line
+              x1="56"
+              y1="87"
+              x2="736"
+              y2="87"
+              stroke="var(--border-subtle)"
+              strokeDasharray="4 4"
+              strokeWidth="1"
+            />
 
-          <text x="12" y="156" fill="var(--text-muted)" fontSize="11">
-            $0
-          </text>
-          <text x="8" y="91" fill="var(--text-muted)" fontSize="11">
-            $1.4k
-          </text>
-          <text x="8" y="28" fill="var(--text-muted)" fontSize="11">
-            $2.9k
-          </text>
+            <text x="12" y="156" fill="var(--text-muted)" fontSize="11">
+              $0
+            </text>
+            <text x="8" y="91" fill="var(--text-muted)" fontSize="11">
+              $1.4k
+            </text>
+            <text x="8" y="28" fill="var(--text-muted)" fontSize="11">
+              $2.9k
+            </text>
 
-          {comparison.map((point, index) => {
-            const groupX = 95 + index * 162;
-            const maxBarHeight = 114;
-            const aevumH = Math.max(4, (point.aevumFeeUsd / maxSwiftFee) * maxBarHeight);
-            const swiftH = Math.max(6, (point.swiftFeeUsd / maxSwiftFee) * maxBarHeight);
-            const cardH = Math.max(6, (point.cardFeeUsd / maxSwiftFee) * maxBarHeight);
+            {comparison.map((point, index) => {
+              const groupX = 95 + index * 162;
+              const maxBarHeight = 114;
+              const aevumH = Math.max(4, (point.aevumFeeUsd / maxSwiftFee) * maxBarHeight);
+              const swiftH = Math.max(6, (point.swiftFeeUsd / maxSwiftFee) * maxBarHeight);
+              const cardH = Math.max(6, (point.cardFeeUsd / maxSwiftFee) * maxBarHeight);
 
-            return (
-              <g key={point.tierLabel}>
-                <rect
-                  x={groupX}
-                  y={152 - aevumH}
-                  width="26"
-                  height={aevumH}
-                  rx="3"
-                  fill="var(--status-verified-fg)"
-                />
-                <rect
-                  x={groupX + 34}
-                  y={152 - swiftH}
-                  width="26"
-                  height={swiftH}
-                  rx="3"
-                  fill="var(--accent-primary)"
-                />
-                <rect
-                  x={groupX + 68}
-                  y={152 - cardH}
-                  width="26"
-                  height={cardH}
-                  rx="3"
-                  fill="var(--border-strong)"
-                />
-                <text
-                  x={groupX + 47}
-                  y="172"
-                  textAnchor="middle"
-                  fill="var(--text-secondary)"
-                  fontSize="12"
-                >
-                  {point.tierLabel}
-                </text>
-                <text
-                  x={groupX + 13}
-                  y={145 - aevumH}
-                  textAnchor="middle"
-                  fill="var(--status-verified-fg)"
-                  fontSize="10"
-                >
-                  ${point.aevumFeeUsd}
-                </text>
-              </g>
-            );
-          })}
+              return (
+                <g key={point.tierLabel}>
+                  <rect
+                    x={groupX}
+                    y={152 - aevumH}
+                    width="26"
+                    height={aevumH}
+                    rx="2"
+                    fill="var(--status-verified-fg)"
+                  />
+                  <rect
+                    x={groupX + 34}
+                    y={152 - swiftH}
+                    width="26"
+                    height={swiftH}
+                    rx="2"
+                    fill="var(--accent-primary)"
+                  />
+                  <rect
+                    x={groupX + 68}
+                    y={152 - cardH}
+                    width="26"
+                    height={cardH}
+                    rx="2"
+                    fill="var(--border-strong)"
+                  />
+                  <text
+                    x={groupX + 47}
+                    y="172"
+                    textAnchor="middle"
+                    fill="var(--text-secondary)"
+                    fontSize="12"
+                  >
+                    {point.tierLabel}
+                  </text>
+                  <text
+                    x={groupX + 13}
+                    y={145 - aevumH}
+                    textAnchor="middle"
+                    fill="var(--status-verified-fg)"
+                    fontSize="10"
+                  >
+                    ${point.aevumFeeUsd}
+                  </text>
+                </g>
+              );
+            })}
 
-          <rect x="440" y="14" width="10" height="10" rx="2" fill="var(--status-verified-fg)" />
-          <text x="456" y="23" fill="var(--text-secondary)" fontSize="11">
-            AevumPay (0.15%)
-          </text>
-          <rect x="560" y="14" width="10" height="10" rx="2" fill="var(--accent-primary)" />
-          <text x="576" y="23" fill="var(--text-secondary)" fontSize="11">
-            SWIFT Wire
-          </text>
-          <rect x="652" y="14" width="10" height="10" rx="2" fill="var(--border-strong)" />
-          <text x="668" y="23" fill="var(--text-secondary)" fontSize="11">
-            Card Rail
-          </text>
-        </svg>
+            <rect x="440" y="14" width="10" height="10" rx="2" fill="var(--status-verified-fg)" />
+            <text x="456" y="23" fill="var(--text-secondary)" fontSize="11">
+              AevumPay (0.15%)
+            </text>
+            <rect x="560" y="14" width="10" height="10" rx="2" fill="var(--accent-primary)" />
+            <text x="576" y="23" fill="var(--text-secondary)" fontSize="11">
+              SWIFT Wire
+            </text>
+            <rect x="652" y="14" width="10" height="10" rx="2" fill="var(--border-strong)" />
+            <text x="668" y="23" fill="var(--text-secondary)" fontSize="11">
+              Card Rail
+            </text>
+          </svg>
+        ) : (
+          <table className="ledger-table" aria-label="Settlement cost savings ledger">
+            <thead>
+              <tr>
+                <th>Invoice Tier</th>
+                <th className="num">AevumPay (0.15%)</th>
+                <th className="num">SWIFT Wire</th>
+                <th className="num">Commercial Card</th>
+                <th className="num">Net Savings vs SWIFT</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map((point) => (
+                <tr key={point.tierLabel}>
+                  <td className="mono">{point.tierLabel}</td>
+                  <td className="num mono" style={{ color: 'var(--status-verified-fg)' }}>
+                    ${point.aevumFeeUsd.toLocaleString()}
+                  </td>
+                  <td className="num mono">${point.swiftFeeUsd.toLocaleString()}</td>
+                  <td className="num mono">${point.cardFeeUsd.toLocaleString()}</td>
+                  <td className="num mono" style={{ color: 'var(--accent-primary)' }}>
+                    +${point.savingsVsSwiftUsd.toLocaleString()}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
     </>
   );

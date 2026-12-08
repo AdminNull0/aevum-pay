@@ -3,12 +3,12 @@
 
 :root {
   /* Tier 1: Primitives (not referenced directly by components) */
-  --p-obsidian-950: oklch(0.158 0.006 245);
-  --p-obsidian-900: oklch(0.195 0.008 245);
-  --p-obsidian-850: oklch(0.228 0.009 245);
-  --p-obsidian-800: oklch(0.262 0.011 245);
-  --p-obsidian-700: oklch(0.325 0.013 245);
-  --p-obsidian-600: oklch(0.415 0.015 245);
+  --p-obsidian-950: oklch(0.088 0.005 245);
+  --p-obsidian-900: oklch(0.120 0.007 245);
+  --p-obsidian-850: oklch(0.155 0.009 245);
+  --p-obsidian-800: oklch(0.196 0.010 245);
+  --p-obsidian-700: oklch(0.265 0.012 245);
+  --p-obsidian-600: oklch(0.360 0.015 245);
 
   --p-ash-400: oklch(0.685 0.013 245);
   --p-ash-200: oklch(0.855 0.009 245);
@@ -57,9 +57,9 @@
   /* Tier 3: Component Tokens */
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-card: 10px;
-  --radius-sub: 6px;
-  --radius-pill: 4px;
+  --radius-card: 3px;
+  --radius-sub: 2px;
+  --radius-pill: 2px;
   --focus-ring: 2px solid var(--accent-primary);
   --header-offset: 72px;
 }
