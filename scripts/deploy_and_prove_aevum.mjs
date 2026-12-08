@@ -103,11 +103,13 @@ async function main() {
     chain: qdayAevumChain,
     transport: http(RPC_URL),
   });
+  const feeOpts = { maxPriorityFeePerGas: 10_000_000n, maxFeePerGas: 11_000_000n };
 
   const deployHash = await walletClient.deployContract({
     abi: artifact.abi,
     bytecode: artifact.bytecode,
     args: [TUSD8_ADDRESS, account.address],
+    ...feeOpts,
   });
   const deployReceipt = await publicClient.waitForTransactionReceipt({ hash: deployHash });
   const escrowAddress = deployReceipt.contractAddress;
@@ -126,6 +128,7 @@ async function main() {
     abi: artifact.abi,
     functionName: 'createInvoice',
     args: [invoiceId, account.address, amountUnits, expiresAt, payeeVerificationHash, invoiceRefHash],
+    ...feeOpts,
   });
   await publicClient.waitForTransactionReceipt({ hash: createHash });
 
@@ -134,6 +137,7 @@ async function main() {
     abi: ERC20_ABI,
     functionName: 'approve',
     args: [escrowAddress, amountUnits],
+    ...feeOpts,
   });
   await publicClient.waitForTransactionReceipt({ hash: approveHash });
 
@@ -142,6 +146,7 @@ async function main() {
     abi: artifact.abi,
     functionName: 'fundInvoice',
     args: [invoiceId, payeeVerificationHash],
+    ...feeOpts,
   });
   await publicClient.waitForTransactionReceipt({ hash: fundHash });
 
@@ -150,6 +155,7 @@ async function main() {
     abi: artifact.abi,
     functionName: 'releaseEscrow',
     args: [invoiceId],
+    ...feeOpts,
   });
   await publicClient.waitForTransactionReceipt({ hash: releaseHash });
 

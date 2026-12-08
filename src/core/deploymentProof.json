@@ -1,0 +1,14 @@
+{
+  "deployedAt": "2026-12-08T05:25:38.573Z",
+  "chainId": 44005,
+  "deployer": "0x5A27ceC84f444024C1430E92b5F93F63c479adeC",
+  "escrowAddress": "0x28990e53e09ed59c9fa24bd61037e68e5de0c712",
+  "tUsd8Address": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "transactions": {
+    "deploy": "https://explorer-test.qday.info/tx/0xdbf05d356d146b859d9004053ba985b04e43c6ad97c5db404c58074d14dc3a49",
+    "createInvoice": "https://explorer-test.qday.info/tx/0x5345afa6bbc7e785faddb25f710a03c6cf158d2d29cb40cbffb11646b616b2f1",
+    "approve": "https://explorer-test.qday.info/tx/0x51f500303cb45d94fc455716e4544896b05d53d2706afb0c7c331327d32b760e",
+    "fundInvoice": "https://explorer-test.qday.info/tx/0xf55100c186973cdec26aadcb0275a238ee742fd02071c394ac4a829e668614db",
+    "releaseEscrow": "https://explorer-test.qday.info/tx/0x883384683900528dec0b3828271c0c53f02bcf4972deeebcdc5fc91720fa685a"
+  }
+}
